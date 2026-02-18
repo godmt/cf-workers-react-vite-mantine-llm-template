@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cf-workers-react-vite-mantine-llm-template",
+  "compatibility_date": "2026-02-16",
+
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "main": "./worker/index.ts",
+
+  // Non-secret defaults (optional)
+  "vars": {
+    "DEFAULT_PROVIDER": "google",
+    "DEFAULT_MODEL_GOOGLE": "gemini-2.5-flash",
+    "DEFAULT_MODEL_OPENAI": "gpt-4o-mini",
+    "DEFAULT_MODEL_ANTHROPIC": "claude-3-5-sonnet-latest",
+        "DEFAULT_MODEL_OLLAMA": "llama3.2",
+    "DEFAULT_OLLAMA_BASE_URL": "http://localhost:11434/v1",
+    "DEFAULT_MODEL_LMSTUDIO": "local-model",
+    "DEFAULT_LMSTUDIO_BASE_URL": "http://localhost:1234/v1"
+  }
+}
